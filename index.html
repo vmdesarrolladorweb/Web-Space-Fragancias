@@ -21,8 +21,11 @@
     <!-- Android Chrome grande (para pantalla de inicio) -->
     <link rel="icon" type="image/png" sizes="512x512" href="favicon/android-chrome-512x512.png">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0b0f;--bg2:#13131a;--gold:#d4af37;--gold2:#f5d77a;--txt:#e9e4d6;--mute:#9a9585;--line:rgba(212,175,55,.25);
+:root{--bg:#0b0b0f;--bg2:#13131a;--gold:#d4af37;--gold2:#f5d77a;--txt:#e9e4d6;--mute:#b9b3a2;--line:rgba(212,175,55,.25);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:inherit;margin:0}
@@ -170,9 +173,11 @@ blockquote{border-left:1px solid var(--gold);padding:4px 0 4px 18px;font-size:17
 blockquote cite{display:block;margin-top:8px;font-size:13px;color:var(--mute);font-style:normal;letter-spacing:.15em}
 details{border-bottom:1px solid var(--line);padding:18px 0;max-width:680px;margin:0 auto}
 summary{cursor:pointer;font:400 15px Cinzel,serif;letter-spacing:.1em;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::after{content:"+";color:var(--gold);transition:transform .3s}
-details[open] summary::after{transform:rotate(45deg)}
+summary::after{content:"+";color:var(--gold);transition:transform .45s ease}details[open] summary::after{transform:rotate(45deg)}
 details p{color:var(--mute);margin-top:10px}
+details.abriendo p{animation:faq .5s ease both}
+details.cerrando summary::after{transform:none}
+@keyframes faq{from{opacity:0;transform:translateY(-6px)}}
 footer{text-align:center;padding:60px 22px 110px;border-top:1px solid var(--line)}
 footer img{width:90px;opacity:.9;display:block;margin:0 auto -35px}
 .social{display:flex;gap:26px;justify-content:center;margin:20px 0}
@@ -216,20 +221,78 @@ footer p{color:var(--mute);font-size:12px}
 .dph svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26%;height:auto}
 .dph img{position:absolute;inset:0;width:100%;height:100%}
 .apv .dph{height:auto}
+
+/* ===== MEJORAS ESTÉTICAS ===== */
+html{scroll-padding-top:70px}
+/* navegación fija translúcida */
+nav{position:sticky;top:0;z-index:5;max-width:none;padding:24px max(22px,calc((100% - 1080px)/2)) 12px;background:rgba(11,11,15,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .links{display:flex;align-items:center;gap:22px}
+nav .links a{font-size:12px;letter-spacing:.18em;transition:color .25s}
+nav .links a:not(.npedir):hover{color:var(--gold2)}
+nav .npedir{border:1px solid var(--gold);padding:8px 16px;border-radius:30px;transition:background .25s,color .25s}
+nav .npedir:hover{background:var(--gold);color:#0b0b0f}
+.hide-m{display:none}
+@media(min-width:720px){.hide-m{display:inline}nav .links{gap:30px}}
+@media(min-width:1000px){nav .links a{font-size:13px}nav .logo{font-size:22px}}
+/* portada */
+.hero::before{background:radial-gradient(circle,rgba(212,175,55,.2),transparent 62%)}
+.hero::after{content:"";position:absolute;width:min(780px,130vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(163,32,47,.1),transparent 60%);top:-8%;z-index:-2;pointer-events:none}
+.eyebrow{font:400 12px Cinzel,serif;letter-spacing:.38em;text-transform:uppercase;color:var(--gold2);margin-top:14px;animation:fade 1.6s .8s both}
+.eyebrow::before,.eyebrow::after{content:"";display:inline-block;width:34px;height:1px;background:var(--gold);vertical-align:middle;margin:0 14px;opacity:.7}
+.hero h1{font-size:clamp(26px,5.4vw,52px);margin-top:12px;line-height:1.25}
+.cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.btn.solid{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#0b0b0f;font-weight:500}
+.btn.solid:hover,.btn.solid:focus-visible{filter:brightness(1.1)}
+.trust{list-style:none;padding:0;margin:34px 0 0;display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);animation:fade 1.6s 1.8s both}
+.trust li::before{content:"✦";color:var(--gold);margin-right:9px;font-size:10px}
+/* separadores */
+main>section{position:relative}
+main>section+section::before{content:"";position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.45}
+main>section+section::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;background:var(--gold);transform:translateX(-50%) rotate(45deg);box-shadow:0 0 12px rgba(212,175,55,.7)}
+/* iconos */
+.why .ico{width:62px;height:62px;margin:0 auto 6px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.14),transparent 70%)}
+.why .ico svg,.si{width:30px;height:30px;fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.si{display:block;margin-bottom:12px}
+.steps div{padding-top:22px}
+/* tarjetas */
+.pc .more{display:none}
+.pc:hover,.pc:focus-visible{box-shadow:0 10px 30px rgba(212,175,55,.16),0 0 0 1px rgba(212,175,55,.35)}
+.pc .ph img,.pc .ph svg{transition:scale .6s cubic-bezier(.2,.7,.2,1)}
+.pc:hover .ph img{scale:1.06}
+.pc:hover .ph svg{scale:1.06}
+.pb .pr{font-size:19px;margin-top:6px}
+.pr s{color:var(--mute);text-decoration-color:#e0384c;text-decoration-thickness:1.5px;font-size:13px}
+.pc .ph::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(212,175,55,.1) 50%,transparent 70%) 0 0/200% 100%;animation:shim 1.6s 3}
+@keyframes shim{from{background-position:200% 0}to{background-position:-100% 0}}
+.sold{top:16px;right:-38px;width:140px;text-align:center;transform:rotate(45deg);padding:5px 0;background:#8c2234;color:#fff;border:0;letter-spacing:.16em;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+/* opiniones */
+.quotes{gap:16px}
+blockquote{position:relative;border:1px solid var(--line);border-top:2px solid var(--gold);background:linear-gradient(180deg,var(--bg2),#0e0e13);padding:44px 22px 22px;font-size:16px;line-height:1.6}
+blockquote::before{content:"\201C";position:absolute;top:2px;left:18px;font:400 64px/1 Cinzel,Georgia,serif;color:var(--gold);opacity:.4}
+blockquote cite{color:var(--gold2);margin-top:14px}
+blockquote cite::before{content:"★★★★★";display:block;color:var(--gold);letter-spacing:.2em;font-size:13px;margin-bottom:6px}
+/* WhatsApp: pulso */
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);animation:ring 2.6s ease-out infinite}
+@keyframes ring{from{transform:scale(1);opacity:.7}to{transform:scale(1.7);opacity:0}}
+/* aparición al hacer scroll */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="lights" aria-hidden="true"></div>
-<nav><span class="serif gold">Space</span><a href="#catalogo">Catálogo</a></nav>
+<nav><a class="serif gold logo" href="#porque">Space</a><div class="links"><a class="hide-m" href="#regalos">Regalos</a><a class="hide-m" href="#decant">Decant</a><a href="#catalogo">Catálogo</a><a class="hide-m" href="#faq">FAQ</a><a class="npedir" id="nwa" href="#" target="_blank" rel="noopener">Pedir</a></div></nav>
 <div class="promo">❄ Navidad en Space · Regalá un aroma fuera de este mundo ❄</div>
 <main>
 <header class="hero">
 <img src="LogoEscrito.png"  alt="Space Fragancias">
-  <h1 class="gold">Esta Navidad, regalá un aroma fuera de este mundo</h1>
+  <div class="eyebrow">Navidad en Space</div>
+  <h1 class="gold">Esta Navidad, regalá un aroma<br>fuera de este mundo</h1>
   <p>Decants de 5 ml y frascos enteros, 100% originales. El regalo perfecto para estas fiestas.</p>
-  <a class="btn" href="#catalogo">Elegir mi regalo</a>
+  <div class="cta"><a class="btn solid" href="#catalogo">Elegir mi regalo</a><a class="btn" id="hwa" href="#" target="_blank" rel="noopener">Hablar por WhatsApp</a></div>
+  <ul class="trust"><li>100% originales</li><li>Envíos a todo el país</li><li>Atención personalizada</li></ul>
 </header>
 
 <section id="regalos">
@@ -247,9 +310,9 @@ footer p{color:var(--mute);font-size:12px}
   <h2>Qué es un decant</h2>
   <p class="sub">Una muestra de 5 ml de un perfume original, en atomizador. Rinde unas 60-70 pulverizaciones.</p>
   <div class="steps">
-    <div><h3>Probás primero</h3><p>Usalo varios días y fijate cómo te queda en la piel antes de invertir en el frasco.</p></div>
-    <div><h3>Pagás menos</h3><p>Accedés a perfumes de calidad sin gastar el valor del frasco entero.</p></div>
-    <div><h3>Te lo llevás a todos lados</h3><p>Entra en el bolsillo, en la mochila o en el neceser de viaje.</p></div>
+    <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg><h3>Probás primero</h3><p>Usalo varios días y fijate cómo te queda en la piel antes de invertir en el frasco.</p></div>
+    <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.500 9.500c-.5-1-1.500-1.500-2.500-1.500-1.500 0-2.500.8-2.500 2s1 1.700 2.500 2 2.500.8 2.500 2-1 2-2.500 2c-1 0-2-.5-2.500-1.500M12 6v2m0 8v2"/></svg><h3>Pagás menos</h3><p>Accedés a perfumes de calidad sin gastar el valor del frasco entero.</p></div>
+    <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="9" width="10" height="12" rx="2"/><path d="M10 9V5h4v4M9 14h6"/></svg><h3>Te lo llevás a todos lados</h3><p>Entra en el bolsillo, en la mochila o en el neceser de viaje.</p></div>
   </div>
 </section>
 
@@ -265,13 +328,13 @@ footer p{color:var(--mute);font-size:12px}
   <div class="pgrid" id="pg"></div>
 </section>
 
-<section>
+<section id="porque">
   <h2>Por qué Space</h2>
   <p class="sub">Un emprendimiento chico, con atención de persona a persona.</p>
   <div class="why">
-    <div><div class="ico">✦</div><h3>Originales</h3><p>Todos los perfumes son auténticos y los fraccionamos con cuidado.</p></div>
-    <div><div class="ico">☾</div><h3>Envíos a todo el país</h3><p>Empaque seguro para que llegue perfecto. También coordinamos entrega en mano.</p></div>
-    <div><div class="ico">✧</div><h3>Te asesoramos</h3><p>Contanos qué te gusta y te recomendamos el perfume ideal.</p></div>
+    <div><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.500-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Originales</h3><p>Todos los perfumes son auténticos y los fraccionamos con cuidado.</p></div>
+    <div><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.500" r="1.800"/><circle cx="17" cy="17.500" r="1.800"/></svg></div><h3>Envíos a todo el país</h3><p>Empaque seguro para que llegue perfecto. También coordinamos entrega en mano.</p></div>
+    <div><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 10h8M8 13h5"/></svg></div><h3>Te asesoramos</h3><p>Contanos qué te gusta y te recomendamos el perfume ideal.</p></div>
   </div>
 </section>
 
@@ -279,13 +342,13 @@ footer p{color:var(--mute);font-size:12px}
   <h2>Opiniones</h2>
   <p class="sub">Lo que dicen quienes ya despegaron con nosotros.</p>
   <div class="quotes">
-    <blockquote>“Probé el decant antes de comprar el frasco y me salvó de gastar de más. Llegó rapidísimo.”<cite>Matías, Córdoba</cite></blockquote>
-    <blockquote>“Me ayudaron a elegir un perfume para mi marido. Súper atentos y el packaging es hermoso.”<cite>Ana, Rosario</cite></blockquote>
-    <blockquote>“Dura un montón y el aroma es idéntico al del frasco. Ya les compré tres veces.”<cite>Nicolás, CABA</cite></blockquote>
+    <blockquote>Probé el decant antes de comprar el frasco y me salvó de gastar de más. Llegó rapidísimo.<cite>Matías, Córdoba</cite></blockquote>
+    <blockquote>Me ayudaron a elegir un perfume para mi marido. Súper atentos y el packaging es hermoso.<cite>Ana, Rosario</cite></blockquote>
+    <blockquote>Dura un montón y el aroma es idéntico al del frasco. Ya les compré tres veces.<cite>Nicolás, CABA</cite></blockquote>
   </div>
 </section>
 
-<section>
+<section id="faq">
   <h2>Preguntas frecuentes</h2>
   <p class="sub"></p>
   <details><summary>¿Los perfumes son originales?</summary><p>Sí, siempre. Trabajamos solo con frascos originales y no vendemos réplicas.</p></details>
@@ -683,6 +746,31 @@ function render(){
   $("#md span").textContent=PERF.filter(p=>p.d>0||p.xd).length+" perfumes";$("#mf span").textContent=PERF.filter(p=>p.f>0||p.xf).length+" perfumes";
 }
 render();
+document.querySelectorAll("details").forEach(d=>{
+  const s=d.querySelector("summary");let a=null;
+  s.addEventListener("click",e=>{
+    e.preventDefault();
+    if(a)return;
+    const h0=d.offsetHeight,abrir=!d.open;let h1;
+    if(abrir){d.open=true;h1=d.offsetHeight;d.classList.add("abriendo")}
+    else{d.open=false;h1=d.offsetHeight;d.open=true;d.classList.add("cerrando")}
+    d.style.overflow="hidden";
+    a=d.animate({height:[h0+"px",h1+"px"]},{duration:450,easing:"ease"});
+    a.onfinish=a.oncancel=()=>{a=null;d.open=abrir;d.classList.remove("abriendo","cerrando");d.style.overflow=""};
+  });
+});
+
+// ===== MEJORAS VISUALES =====
+(function(){
+  const wl=document.getElementById("wa").href;
+  ["hwa","nwa"].forEach(i=>{const e=document.getElementById(i);if(e)e.href=wl});
+  document.documentElement.classList.add("js");
+  const els=document.querySelectorAll("main>section h2,main>section .sub,.gift,.steps>div,.why>div,blockquote,main>section details");
+  if(!("IntersectionObserver" in window)){return}
+  els.forEach(e=>{e.classList.add("rv");const i=[...e.parentNode.children].indexOf(e);e.style.transitionDelay=Math.min(i,4)*90+"ms"});
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;e.classList.add("in");io.unobserve(e);setTimeout(()=>{e.classList.remove("rv","in");e.style.transitionDelay=""},1300)}),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+  els.forEach(e=>io.observe(e));
+})();
 </script>
 </body>
 </html>
