@@ -313,9 +313,9 @@ blockquote cite::before{content:"★★★★★";display:block;color:var(--gold
   <h2>Ideas para regalar</h2>
   <p class="sub">Un perfume es el regalo que se recuerda. Elegí según a quién se lo das.</p>
   <div class="gifts">
-    <a class="gift" href="#catalogo" data-go="d"><i>✦</i><h3>Para sorprender</h3><p>Un decant de 5 ml: un aroma de lujo a un precio accesible.</p><span>Ver decants →</span></a>
-    <a class="gift" href="#catalogo" data-go="f"><i>❄</i><h3>El regalo de lujo</h3><p>Un frasco entero, listo para dejar bajo el árbol.</p><span>Ver frascos →</span></a>
-    <a class="gift" id="gwa" href="#" target="_blank" rel="noopener"><i>☾</i><h3>¿No sabés qué elegir?</h3><p>Contanos sus gustos por WhatsApp y te recomendamos el ideal.</p><span>Pedir consejo →</span></a>
+   <a class="gift" href="#catalogo" data-go="d"><i>✦&#xFE0E;</i><h3>Para sorprender</h3><p>Un decant de 5 ml: un aroma de lujo a un precio accesible.</p><span>Ver decants →</span></a>
+    <a class="gift" href="#catalogo" data-go="f"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.8L12 6.3l2.5-2.5M9.5 20.2l2.5-2.5 2.5 2.5M3.2 10.2l3.4-.9-.9-3.4M20.8 13.8l-3.4.9.9 3.4M3.2 13.8l3.4.9-.9 3.4M20.8 10.2l-3.4-.9.9-3.4"/></svg></i><h3>El regalo de lujo</h3><p>Un frasco entero, listo para dejar bajo el árbol.</p><span>Ver frascos →</span></a>
+    <a class="gift" id="gwa" href="#" target="_blank" rel="noopener"><i>☾&#xFE0E;</i><h3>¿No sabés qué elegir?</h3><p>Contanos sus gustos por WhatsApp y te recomendamos el ideal.</p><span>Pedir consejo →</span></a>
   </div>
 </section>
 
@@ -429,7 +429,7 @@ function comboCard(x){
   var msg="Hola Space Fragancias! Quiero pedir el "+x.t+" ("+x.items.join(" + ")+") - "+fm(x.precio);
   return '<div class="combo"><div class="cf"><span class="tag">Combo</span>'+(off?'<span class="off">-'+off+'%</span>':"")+img+'<i></i></div><div class="cb"><h3>'+x.t+'</h3><ul>'+lis+'</ul><div class="cp">'+(x.antes>x.precio?"<s>"+fm(x.antes)+"</s> ":"")+"<b>"+fm(x.precio)+"</b></div>"+'<a target="_blank" rel="noopener" href="https://wa.me/'+WA+"?text="+encodeURIComponent(msg)+'">Pedir combo por WhatsApp</a></div></div>';
 }
-function renderCombos(){var c=COMBOS[mode]||[];$("#combos").innerHTML=c.length?'<p class="combos-t">❄ Combos de Navidad ❄</p><div class="combos">'+c.map(comboCard).join("")+"</div>":""}
+function renderCombos(){var c=COMBOS[mode]||[];$("#combos").innerHTML=c.length?'<p class="combos-t">❄&#xFE0E; Combos de Navidad ❄&#xFE0E;</p><div class="combos">'+c.map(comboCard).join("")+"</div>":""}
 // ================== STOCK: EDITÁ SOLO ESTA LISTA ==================
 // Un bloque por perfume. Cambiá solo lo que está entre comillas o los números; no borres las comas ni las llaves.
 //   nombre, marca ...... texto
