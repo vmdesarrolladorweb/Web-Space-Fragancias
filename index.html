@@ -141,25 +141,26 @@ nav a{color:var(--gold);text-decoration:none}
 .lights::after{background:radial-gradient(circle at 32px 7px,#e0384c 0 3px,transparent 4px) 0 0/44px 16px repeat-x;filter:drop-shadow(0 0 5px #e0384c);animation:tw 2.4s 1.2s ease-in-out infinite}
 @keyframes tw{50%{opacity:.25}}
 .promo{position:relative;z-index:1;margin-top:14px;text-align:center;padding:10px 16px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);background:linear-gradient(90deg,transparent,rgba(163,32,47,.45),transparent);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.gifts{display:grid;gap:14px}
-.gift{display:block;text-decoration:none;color:var(--txt);border:1px solid var(--line);border-top:2px solid #b3263a;padding:22px;background:linear-gradient(180deg,#17121a,#0e0e13);transition:border-color .3s,transform .3s}
-.gift:hover,.gift:focus-visible{border-color:var(--gold);outline:none;transform:translateY(-3px)}
-.gift i{font-style:normal;color:var(--gold);font-size:22px}
-.gift h3{font-size:15px;color:var(--gold);margin:6px 0}
-.gift p{color:var(--mute);font-size:14px}
-.gift span{display:inline-block;margin-top:12px;color:var(--gold2);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.gifts{display:grid;gap:18px}
+.gift{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--txt);border:1px solid rgba(212,175,55,.35);padding:34px 24px 28px;background:radial-gradient(circle at 50% 0%,rgba(212,175,55,.14),transparent 62%),linear-gradient(180deg,#17141a,#0e0e13);transition:border-color .4s,transform .4s,box-shadow .4s}
+.gift::before{content:"";position:absolute;top:0;left:20%;right:20%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.gift::after{content:"";position:absolute;inset:6px;border:1px solid rgba(212,175,55,.12);pointer-events:none}
+.gift:hover,.gift:focus-visible{border-color:var(--gold);outline:none;transform:translateY(-4px);box-shadow:0 10px 34px rgba(212,175,55,.18)}
+.gift i{font-style:normal;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-size:22px;background:rgba(212,175,55,.08);margin-bottom:14px}
+.gift h3{font-size:16px;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}
+.gift p{color:var(--mute);font-size:14px;flex:1}
+.gift span{display:inline-block;margin-top:18px;padding-bottom:3px;border-bottom:1px solid var(--gold);color:var(--gold2);font-size:12px;letter-spacing:.18em;text-transform:uppercase;transition:letter-spacing .3s}
+.gift:hover span{letter-spacing:.24em}
 @media(min-width:720px){.gifts{grid-template-columns:repeat(3,1fr)}}
 .combos-t{text-align:center;font:400 13px Cinzel,serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);margin:6px 0 14px}
 .combos{display:grid;gap:18px;margin-bottom:30px}
 .combo{position:relative;overflow:hidden;border:1px solid var(--gold);background:linear-gradient(180deg,#1a141c,#0e0e13);display:flex;flex-direction:column;box-shadow:0 0 28px rgba(212,175,55,.12)}
-.combo .cf{position:relative;aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,#2a2210,#0e0e13);display:grid;place-items:center;border-bottom:1px solid var(--line)}
-.combo .cf img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.combo .cf{position:relative;overflow:hidden;aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,#2a2210,#0e0e13);display:grid;place-items:center;border-bottom:1px solid var(--line)}.combo .cf img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .combo .cf i{font-style:normal;color:var(--gold);font-size:38px;opacity:.45}
 .combo .tag{position:absolute;top:12px;left:12px;z-index:1;background:#b3263a;color:#fff;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:5px 11px}
 .combo .off{position:absolute;top:12px;right:12px;z-index:1;background:var(--gold);color:#0b0b0f;font-weight:600;font-size:12px;padding:5px 10px}
 .combo .cb{padding:20px;display:flex;flex-direction:column;gap:10px}
-.combo h3{font-size:17px;color:var(--gold)}
-.combo ul{list-style:none;padding:0;margin:0;color:var(--mute);font-size:14px;display:grid;gap:4px}
+.combo .cb{position:relative;z-index:2;padding:20px;display:flex;flex-direction:column;gap:10px}.combo ul{list-style:none;padding:0;margin:0;color:var(--mute);font-size:14px;display:grid;gap:4px}
 .combo li::before{content:"✦";color:var(--gold);margin-right:9px;font-size:10px}
 .combo .cp{font:600 22px Cinzel,serif;color:var(--gold2)}
 .combo .cp s{font-size:14px;color:var(--mute);font-weight:400}
@@ -194,9 +195,9 @@ details.abriendo p{animation:faq .5s ease both}
 details.cerrando summary::after{transform:none}
 @keyframes faq{from{opacity:0;transform:translateY(-6px)}}
 footer{text-align:center;padding:60px 22px 110px;border-top:1px solid var(--line)}
-footer img{width:90px;opacity:.9;display:block;margin:0 auto -35px}
-.social{display:flex;gap:26px;justify-content:center;margin:20px 0}
-.social a{color:var(--gold);text-decoration:none;font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+footer img{width:90px;opacity:.9;display:block;margin:-10px auto -25px}
+.social{display:flex;gap:0;justify-content:center;margin:6px 0;position:relative;z-index:1}
+.social a{display:inline-block;padding:14px 18px;color:var(--gold);text-decoration:none;font-size:13px;letter-spacing:.22em;text-transform:uppercase;transition:color .3s}.social a:hover,.social a:focus-visible{color:var(--gold2);outline:none}
 footer p{color:var(--mute);font-size:12px}
 .wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:5;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:grid;place-items:center;box-shadow:0 6px 24px rgba(212,175,55,.35)}
 .wa svg{width:28px;fill:#0b0b0f}
@@ -232,7 +233,7 @@ footer p{color:var(--mute);font-size:12px}
 .opt>div:first-child{flex-wrap:wrap}
 .opt .st{margin:0}
 .opt .btn-off{grid-column:1/-1;margin:0;font-size:12px;padding:12px}
-.dph{height:auto;aspect-ratio:16/10;position:relative;padding:0;overflow:hidden}
+.dph{height:auto;aspect-ratio:1/1;width:min(100%,300px);margin:0 auto;position:relative;padding:0;overflow:hidden}
 .dph svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26%;height:auto}
 .dph img{position:absolute;inset:0;width:100%;height:100%}
 .apv .dph{height:auto}
@@ -338,7 +339,7 @@ blockquote cite::before{content:"★★★★★";display:block;color:var(--gold
     <div id="combos"></div>
   <input class="search" id="q" type="search" placeholder="Buscar por marca o nombre (ej: Lattafa, Asad)" aria-label="Buscar por marca o nombre">
   <p class="count" id="cnt"></p>
-  <p class="hint">✦ Tocá cualquier perfume para ver todos sus detalles</p>
+  <p class="hint">✦ Tocá cualquier perfume para ver todos sus detalles ✦</p>
   <div class="pgrid" id="pg"></div>
 </section>
 
@@ -379,7 +380,7 @@ blockquote cite::before{content:"★★★★★";display:block;color:var(--gold
     <a href="https://tiktok.com/@space.fraganciass" target="_blank" rel="noopener">TikTok</a>
   </div>
   <p>Reseñas y unboxings en nuestras redes.</p>
-  <p class="serif gold" style="font-size:14px;letter-spacing:.2em;margin:10px 0 4px">Felices fiestas ✦</p>
+  <p class="serif gold" style="font-size:14px;letter-spacing:.2em;margin:10px 0 4px">✦ Felices fiestas ✦</p>
   <p style="margin-top:6px">© 2026 Space Fragancias</p>
 </footer>
 
@@ -411,7 +412,7 @@ function link(p,m){const t=`Hola Space Fragancias! Quiero pedir ${m==="d"?"un de
 const COMBOS={
   d:[
     {t:"Combo Economico Navidad Decants", foto:"Perfumes/Combosdecants1.png", zoom:1.7, pos:"60% 40%", items:["AQUATICA (decant 5 ml)","ANSAAM SILVER (decant 5 ml)","MOMENTO (decant 5 ml)","TROPICAL VIBE (decant 5 ml)"], antes:25000, precio:20000},
-    {t:"Combo Premium Navidad Decants", foto:"Perfumes/Combosdecants2.png", zoom:1.8, pos:"53% 45%", items:["PERFUME A (decant 5 ml)","PERFUME B (decant 5 ml)","PERFUME C (decant 5 ml)","PERFUME D (decant 5 ml)"], antes:43500, precio:37000}
+    {t:"Combo Premium Navidad Decants", foto:"Perfumes/Combosdecants2.png", zoom:1.8, pos:"53% 45%", items:["REY DE REYES (decant 5 ml)","STRONGER INTENSELY (decant 5 ml)","ITALIA (decant 5 ml)","9PM NIGHT OUT (decant 5 ml)"], antes:43500, precio:37000}
   ],
   f:[
     {t:"Combo Economico Navidad Frascos", foto:"Perfumes/Combosfrascos1.png", zoom:2, pos:"60% 50%", items:["HAWAS ICE (frasco)","PHILOS PURA (frasco)"], antes:140000, precio:130000},
@@ -477,7 +478,7 @@ const STOCK=[
   {nombre:"EROS FLAME", marca:"VERSACE", sexo:"H",
    decant:14500, decantStock:true, decantDesc:13500,   frasco:15000, frascoStock:false, frascoDesc:0,
    foto:"Perfumes/ErosFlame.png", zoom:1.1, pos:"50% 65%",
-   estacion:"Todo el año", uso:"Diario y nocturno", horas:"6-8", estela:"Moderada", notas:"Mandarina, pimienta, Vainilla"},
+   estacion:"Todo el año", uso:"Diario y nocturno", horas:"6-8", estela:"Moderada", notas:"Mandarina, Pimienta, Vainilla"},
   {nombre:"EXTRAVAGANT LOVER", marca:"MAISON ALHAMBRA", sexo:"H",
    decant:5500, decantStock:true, decantDesc:4500,   frasco:8000, frascoStock:false, frascoDesc:0,
    foto:"Perfumes/ExtravagantLover.png", zoom:1.05, pos:"50% 67%",
@@ -497,7 +498,7 @@ const STOCK=[
   {nombre:"HIS CONFESSION", marca:"LATTAFA", sexo:"H",
    decant:7000, decantStock:true, decantDesc:6000,   frasco:74000, frascoStock:true, frascoDesc:0,
    foto:"Perfumes/HisConfession.png", zoom:1, pos:"50% 47%",
-   estacion:"Otoño, Invierno", uso:"Nocturno", horas:"6-8", estela:"Moderada", notas:"Vainilla, Ámbar, Haba tonka"},
+   estacion:"Otoño, Invierno", uso:"Nocturno", horas:"6-8", estela:"Moderada", notas:"Vainilla, Ámbar, Haba Tonka"},
   {nombre:"HONOR & GLORY", marca:"LATTAFA", sexo:"U",
    decant:6000, decantStock:true, decantDesc:5000,   frasco:63000, frascoStock:false, frascoDesc:0,
    foto:"Perfumes/HonorAndGlory.png", zoom:1.3, pos:"50% 50%",
@@ -549,7 +550,7 @@ const STOCK=[
   {nombre:"JUNGLE VIBE", marca:"RAYHAAN", sexo:"H",
    decant:6000, decantStock:true, decantDesc:5000,   frasco:0, frascoStock:false, frascoDesc:0,
    foto:"Perfumes/JungleVibe.png", zoom:1, pos:"50% 50%",
-   estacion:"Primavera, Verano", uso:"Diario", horas:"6-8", estela:"Moderada", notas:"Higo, Notas verdes, Madera"},
+   estacion:"Primavera, Verano", uso:"Diario", horas:"6-8", estela:"Moderada", notas:"Higo, Notas Verdes, Madera"},
   {nombre:"TROPICAL VIBE", marca:"RAYHAAN", sexo:"U",
    decant:6000, decantStock:true, decantDesc:5000,   frasco:65000, frascoStock:true, frascoDesc:0,
    foto:"Perfumes/TropicalVibe.png", zoom:1.13, pos:"50% 100%",
@@ -561,7 +562,7 @@ const STOCK=[
   {nombre:"TERIAQ INTENSE", marca:"LATTAFA", sexo:"H",
    decant:6500, decantStock:true, decantDesc:5500,   frasco:67000, frascoStock:true, frascoDesc:0,
    foto:"Perfumes/TeriaqIntense.png", zoom:1.1, pos:"50% 95%",
-   estacion:"Otoño, Invierno", uso:"Nocturno", horas:"8-10", estela:"Fuerte", notas:"Ámbar, Canela, Brandy de ciruela"},
+   estacion:"Otoño, Invierno", uso:"Nocturno", horas:"8-10", estela:"Fuerte", notas:"Ámbar, Canela, Brandy de Ciruela"},
   {nombre:"NITRO WHITE", marca:"DUMONT", sexo:"H",
    decant:7000, decantStock:true, decantDesc:6000,   frasco:0, frascoStock:false, frascoDesc:0,
    foto:"Perfumes/NitroWhite.png", zoom:0.85, pos:"50% 52%",
@@ -573,7 +574,7 @@ const STOCK=[
   {nombre:"TOY BOY", marca:"MOSCHINO", sexo:"H",
    decant:12000, decantStock:true, decantDesc:11000,   frasco:14000, frascoStock:false, frascoDesc:0,
    foto:"Perfumes/ToyBoy.png", zoom:1.5, pos:"50% 40%",
-   estacion:"Todo el año", uso:"Diario y nocturno", horas:"6-8", estela:"Moderada", notas:"Pimienta rosa, Rosa, Madera"},
+   estacion:"Todo el año", uso:"Diario y nocturno", horas:"6-8", estela:"Moderada", notas:"Pimienta Rosa, Rosa, Madera"},
   {nombre:"URBAN MAN ELIXIR", marca:"ARMAF", sexo:"H",
    decant:7000, decantStock:true, decantDesc:6000,   frasco:9000, frascoStock:false, frascoDesc:0,
    foto:"Perfumes/UrbanManElixir.png", zoom:1, pos:"50% 61%",
@@ -585,19 +586,19 @@ const STOCK=[
   {nombre:"WAJOOD", marca:"LATTAFA", sexo:"H",
    decant:7500, decantStock:true, decantDesc:6500,   frasco:8500, frascoStock:false, frascoDesc:0,
    foto:"Perfumes/Wajood.png", zoom:1.5, pos:"50% 60%",
-   estacion:"Todo el año", uso:"Diario y nocturno", horas:"6-8", estela:"Moderada", notas:"Madera, Agua de mar, Ámbar"},
+   estacion:"Todo el año", uso:"Diario y nocturno", horas:"6-8", estela:"Moderada", notas:"Madera, Agua de Mar, Ámbar"},
   {nombre:"VINTAGE RADIO", marca:"LATTAFA", sexo:"U",
    decant:6500, decantStock:true, decantDesc:5500,   frasco:65000, frascoStock:true, frascoDesc:0,
    foto:"Perfumes/VintageRadio.png", zoom:1.25, pos:"50% 55%",
-   estacion:"Todo el año", uso:"Diario y nocturno", horas:"6-8", estela:"Moderada", notas:"Sándalo, Palo santo, Madera"},
+   estacion:"Todo el año", uso:"Diario y nocturno", horas:"6-8", estela:"Moderada", notas:"Sándalo, Palo Santo, Madera"},
   {nombre:"9PM NIGHT OUT", marca:"AFNAN", sexo:"H",
    decant:9500, decantStock:true, decantDesc:8500,   frasco:110000, frascoStock:true, frascoDesc:100000,
    foto:"Perfumes/9PMNightOut.png", zoom:1.65, pos:"50% 52%",
-   estacion:"Todo el año", uso:"Nocturno", horas:"8-10", estela:"Fuerte", notas:"Pitahaya, Coñac, Haba tonka"},
+   estacion:"Todo el año", uso:"Nocturno", horas:"8-10", estela:"Fuerte", notas:"Pitahaya, Coñac, Haba Tonka"},
   {nombre:"ONYX", marca:"BHARARA", sexo:"H",
    decant:10000, decantStock:true, decantDesc:9000,   frasco:0, frascoStock:false, frascoDesc:0,
    foto:"Perfumes/Onyx.png", zoom:1.55, pos:"50% 50%",
-   estacion:"Todo el año", uso:"Diario y nocturno", horas:"6-8", estela:"Fuerte", notas:"Notas florales, Ámbar, Vainilla"},
+   estacion:"Todo el año", uso:"Diario y nocturno", horas:"6-8", estela:"Fuerte", notas:"Notas Florales, Ámbar, Vainilla"},
   {nombre:"REY DE REYES", marca:"BHARARA", sexo:"H",
    decant:10500, decantStock:true, decantDesc:9500,   frasco:0, frascoStock:false, frascoDesc:0,
    foto:"Perfumes/ReyDeReyes.png", zoom:1, pos:"50% 54%",
@@ -605,7 +606,7 @@ const STOCK=[
   {nombre:"ASAD ELIXIR", marca:"LATTAFA", sexo:"H",
    decant:7000, decantStock:true, decantDesc:6000,   frasco:75000, frascoStock:true, frascoDesc:72000,
    foto:"Perfumes/AsadElixir.png", zoom:1.1, pos:"50% 100%",
-   estacion:"Otoño, Invierno", uso:"Nocturno", horas:"8-10", estela:"Fuerte", notas:"Pimienta negra, vainilla, Ámbar"},
+   estacion:"Otoño, Invierno", uso:"Nocturno", horas:"8-10", estela:"Fuerte", notas:"Pimienta Negra, Vainilla, Ámbar"},
   {nombre:"DETOUR NOIR", marca:"AL HARAMAIN", sexo:"H",
    decant:6500, decantStock:true, decantDesc:5500,   frasco:0, frascoStock:false, frascoDesc:0,
    foto:"Perfumes/DetourNoir.png", zoom:0.8, pos:"50% 55%",
@@ -613,7 +614,7 @@ const STOCK=[
   {nombre:"HAWAS BLACK", marca:"RASASI", sexo:"H",
    decant:6500, decantStock:true, decantDesc:5500,   frasco:0, frascoStock:false, frascoDesc:0,
    foto:"Perfumes/HawasBlack.png", zoom:0.9, pos:"50% 50%",
-   estacion:"Todo el año", uso:"Diario y nocturno", horas:"8-10", estela:"Fuerte", notas:"Bergamota, Madera, Musgo de roble"},
+   estacion:"Todo el año", uso:"Diario y nocturno", horas:"8-10", estela:"Fuerte", notas:"Bergamota, Madera, Musgo de Roble"},
   {nombre:"HAWAS VERDE", marca:"RASASI", sexo:"H",
    decant:8000, decantStock:true, decantDesc:7000,   frasco:80000, frascoStock:true, frascoDesc:0,
    foto:"Perfumes/HawasVerde.png", zoom:0.9, pos:"50% 50%",
@@ -621,7 +622,7 @@ const STOCK=[
   {nombre:"HAWAS FIRE", marca:"RASASI", sexo:"H",
    decant:8000, decantStock:true, decantDesc:7000,   frasco:85000, frascoStock:true, frascoDesc:80000,
    foto:"Perfumes/HawasFire.png", zoom:1.8, pos:"50% 80%",
-   estacion:"Todo el año", uso:"Diario y nocturno", horas:"8-10", estela:"Fuerte", notas:"Agua de mar, Salvia esclarea, Ámbar"},
+   estacion:"Todo el año", uso:"Diario y nocturno", horas:"8-10", estela:"Fuerte", notas:"Agua de Mar, Salvia Esclarea, Ámbar"},
   {nombre:"MANDARIN SKY", marca:"ARMAF", sexo:"H",
    decant:6500, decantStock:true, decantDesc:5500,   frasco:65000, frascoStock:false, frascoDesc:0,
    foto:"Perfumes/MandarinSky.png", zoom:0.95, pos:"100% 1%",
@@ -637,11 +638,11 @@ const STOCK=[
   {nombre:"HAWAS TROPICAL", marca:"RASASI", sexo:"H",
    decant:8000, decantStock:true, decantDesc:7000,   frasco:0, frascoStock:false, frascoDesc:0,
    foto:"Perfumes/HawasTropical.png", zoom:0.9, pos:"50% 47%",
-   estacion:"Primavera, Verano", uso:"Diario", horas:"6-8", estela:"Moderada", notas:"Coco, Sándalo, Hoja de higuera"},
+   estacion:"Primavera, Verano", uso:"Diario", horas:"6-8", estela:"Moderada", notas:"Coco, Sándalo, Hoja de Higuera"},
   {nombre:"PHILOS PURA", marca:"MAISON ALHAMBRA", sexo:"U",
    decant:6000, decantStock:true, decantDesc:5000,   frasco:60000, frascoStock:true, frascoDesc:0,
    foto:"Perfumes/PhilosPura.png", zoom:1.1, pos:"50% 40%",
-   estacion:"Todo el año", uso:"Diario y nocturno", horas:"6-8", estela:"Moderada", notas:"Notas frutales, Vainilla, Almizcle"},
+   estacion:"Todo el año", uso:"Diario y nocturno", horas:"6-8", estela:"Moderada", notas:"Notas Frutales, Vainilla, Almizcle"},
   {nombre:"VULCAN FEU", marca:"FRENCH AVENUE", sexo:"H",
    decant:8000, decantStock:true, decantDesc:7000,   frasco:85000, frascoStock:true, frascoDesc:0,
    foto:"Perfumes/VulcanFeu.png", zoom:1, pos:"50% 50%",
@@ -661,7 +662,7 @@ const STOCK=[
   {nombre:"MUSAMAM BLACK INTENSE", marca:"LATTAFA", sexo:"H",
    decant:8500, decantStock:true, decantDesc:7500,   frasco:0, frascoStock:false, frascoDesc:0,
    foto:"Perfumes/MusamamBlackIntense.png", zoom:0.95, pos:"50% 52%",
-   estacion:"Otoño, Invierno", uso:"Nocturno", horas:"8-10", estela:"Fuerte", notas:"Cocoapulse, Haba tonka, Madera"},
+   estacion:"Otoño, Invierno", uso:"Nocturno", horas:"8-10", estela:"Fuerte", notas:"Cocoapulse, Haba Tonka, Madera"},
   {nombre:"AMBER OUD GOLD EDITION", marca:"AL HARAMAIN", sexo:"U",
    decant:9000, decantStock:true, decantDesc:8000,   frasco:115000, frascoStock:true, frascoDesc:100000,
    foto:"Perfumes/AmberOudGoldEdition.png", zoom:1.05, pos:"50% 63%",
@@ -670,8 +671,8 @@ const STOCK=[
 // ================== FIN DEL STOCK ==================
 // Las fotos se arman solas a partir del STOCK (foto, zoom y pos). Para ajustar mirando el resultado: abrí la página con #ajustar al final del link.
 const FOTOS={};
-STOCK.forEach(s=>{if(!s.foto)return;const q=t=>(t||"50% 50%").replace(/%/g,"").trim().split(/\s+/).map(Number),[x,y]=q(s.pos),[fx,fy]=q(s.fichaPos);
- FOTOS[s.nombre]={src:RUTA_FOTOS+s.foto,zoom:s.zoom||1,x,y,fit:"cover",ficha:{fit:s.fichaFit||"contain",zoom:s.fichaZoom||1,x:fx,y:fy}}});
+STOCK.forEach(s=>{if(!s.foto)return;const q=t=>(t||"50% 50%").replace(/%/g,"").trim().split(/\s+/).map(Number),[x,y]=q(s.pos),[fx,fy]=q(s.fichaPos||s.pos);
+ FOTOS[s.nombre]={src:RUTA_FOTOS+s.foto,zoom:s.zoom||1,x,y,fit:"cover",ficha:{fit:s.fichaFit||"contain",zoom:s.fichaZoom||s.zoom||1,x:fx,y:fy}}});
 const pst=z=>`object-fit:contain;object-position:${z.x}% ${z.y}%;transform:scale(${z.zoom});transform-origin:${z.x}% ${z.y}%`;
 const hasF=p=>FOTOS[p.n]&&FOTOS[p.n].src?" has":"";
 function pic(p){const f=FOTOS[p.n];return f&&f.src?`<img src="${f.src}" alt="${p.n} ${p.b}" loading="lazy" style="${pst({zoom:f.zoom||1,x:f.x??50,y:f.y??50,fit:f.fit})}">`:bottle(hue(p.n))}
